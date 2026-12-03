@@ -45,41 +45,37 @@ of ours.
 |---|---|
 | `bedrock-rtl/` | The design and upstream's FPV monitors, copied unchanged (`MANIFEST.md` lists each file and its upstream path) |
 | `harness/` | Ours: the top that sets the parameters (`fifo_top.sv`), the environment and reset checks (`fifo_env.sv`), and a model of the scoreboard upstream's monitors use (`jasper_scoreboard_3.sv`) |
-| `exercise/safety/` | The safety exercise: `project.bl`, `files.fl`, `directives.txt` |
-| `exercise/liveness/` | The liveness exercise |
-| `solution/` | Our lemmas and ranking arguments, and the configurations that prove both exercises |
+| `exercise/safety/` | Exercises 1 and 2: `project.bl`, `files.fl`, `directives.txt` |
+| `exercise/liveness/` | Exercise 3 |
+| `solution/` | Our lemmas and ranking arguments, and the configurations that prove exercises 2 and 3 |
 
-Don't open `solution/` until you're done.
+## Exercises
 
-## Exercise 1: safety
+Start your agent, with the bitlevel skills, in the exercise's directory and
+give it the prompt. The skills supply the method; the prompt says only what
+you want. Keep your agent out of `solution/` until you're done.
 
-```sh
-cd exercise/safety
-bitlevel-compile project.bl
-```
+### Exercise 1: run it
 
-Then ask your agent, for example:
+In `exercise/safety/`:
 
-> Use bitlevel to prove every selected assertion in this project unbounded.
-> Write strengthening lemmas in one new checker file bound to `fifo_top`,
-> without changing the RTL, the harness or the existing assertions, until
-> `--prove` reads COMPLETE.
+> Run bitlevel on this project and tell me what it found.
 
-You're done when a `--prove` run reads `--prove: COMPLETE`, every selected
-assertion `pass`. Any new assumption must be a real environment contract:
-say why it holds.
+### Exercise 2: prove safety
 
-## Exercise 2: liveness
+In `exercise/safety/`:
 
-```sh
-cd exercise/liveness
-bitlevel-compile project.bl
-```
+> Prove every assertion in this project unbounded.
 
-> Prove the liveness assertions `no_deadlock_pop_a` and `push_credit_deadlock_a`
-> under their fairness assumptions, along with the safety set.
+Done when a run reads `--prove: COMPLETE`.
 
-This one builds on exercise 1: the liveness proof needs the safety lemmas.
+### Exercise 3: prove liveness
+
+In `exercise/liveness/`:
+
+> Prove no_deadlock_pop_a and push_credit_deadlock_a, reusing the lemmas from ../safety.
+
+Done when a run reads `--prove: COMPLETE` and both targets `pass`.
 
 ## Our solution
 
