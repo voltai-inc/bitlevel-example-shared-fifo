@@ -44,9 +44,12 @@ assert *.fifo_env_inst.ast_MAIN_*
 
 exclude -covers *
 
-# The solution's strengthening lemmas (../fifo_checker.sv), and the liveness
-# layer's (../fifo_liveness_layer.sv, instantiated in it as `liveness`).
+# Exercise 2: the 25 safety lemmas (fifo_checker.sv).
 assert *.fifo_checker.ast_LEM_*
+
+# Exercise 3: the liveness layer (fifo_liveness_layer.sv, instantiated in the
+# checker as `liveness` under FIFO_LIVENESS): its lemmas, its own drain
+# target, and below, a rank line per liveness target.
 assert *.fifo_checker.liveness.ast_LEM_*
 assert *.fifo_checker.liveness.ast_TRACKED_DRAIN_LIVE
 

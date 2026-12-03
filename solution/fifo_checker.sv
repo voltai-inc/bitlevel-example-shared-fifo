@@ -250,7 +250,7 @@ module fifo_convergence_checker #(
   // NOTE: environment assumptions (asm_*) and the six reset-output target
   // assertions (ast_MAIN_RST_*) are GIVEN specification and live in the bound
   // module fifo_env (harness/fifo_env.sv). This checker contains only the
-  // strengthening lemmas (ast_LEM_*): the solution to the safety exercise.
+  // strengthening lemmas (ast_LEM_*): the solution to exercise 2.
 
   // Ownership and position ghost state. Deallocation is applied before
   // allocation, matching the freelist's same-cycle precedence.
@@ -700,7 +700,7 @@ module fifo_convergence_checker #(
 `ifdef FIFO_LIVENESS
   // The liveness layer (fifo_liveness_layer.sv): ranking
   // lemmas, a tracked-drain target and -helpful guards, reading this scaffold
-  // by name.  The safety configuration neither defines the macro nor lists it.
+  // by name.  Without the macro the checker holds exercise 2's lemmas alone.
   fifo_liveness_layer #(
       .NumFifos(NumFifos),
       .NumWritePorts(NumWritePorts),

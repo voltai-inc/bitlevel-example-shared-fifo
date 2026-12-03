@@ -2,17 +2,29 @@
 
 Spoilers: try the exercises first.
 
+This directory is the exercise's bench with our lemmas and ranks added.
+
 | File | What it holds |
 |---|---|
-| `fifo_checker.sv` | The 25 strengthening lemmas (`ast_LEM_*`), bound to `fifo_top`, with the ghost state they read |
-| `fifo_liveness_layer.sv` | The liveness layer: the ranks, their lemmas (`ast_LEM_LIV*`), a tracked-drain liveness target of its own (`ast_TRACKED_DRAIN_LIVE`), and the `-helpful` guards. `fifo_checker.sv` instantiates it under `FIFO_LIVENESS` |
-| `safety/` | The safety proof: `project.bl`, `files.fl`, `directives.txt`, `orchestrator.json` |
-| `liveness/` | The liveness proof, the same files, with a `rank` line per liveness target |
+| `fifo_checker.sv` | Exercise 2: the 25 strengthening lemmas (`ast_LEM_*`), bound to `fifo_top`, with the ghost state they read |
+| `fifo_liveness_layer.sv` | Exercise 3: the liveness layer: the ranks, their lemmas (`ast_LEM_LIV*`), a tracked-drain liveness target of its own (`ast_TRACKED_DRAIN_LIVE`), and the `-helpful` guards. `fifo_checker.sv` instantiates it under `FIFO_LIVENESS` |
+| `project.bl`, `files.fl`, `directives.txt`, `orchestrator.json` | The configuration: the exercise's, plus the two files above, their assertions and a `rank` line per liveness target |
 
 Nothing in the RTL, the harness or the existing assertions changes, and the
 solution adds no assumption.
 
-## Safety: 25 lemmas
+```sh
+cd solution
+bitlevel-compile project.bl
+bitlevel-analyze .bitlevel_cache --orchestrator orchestrator.json --prove \
+  --workers 8 --timeout 20m --results-dir out
+```
+
+Expected: `--prove: COMPLETE`, 419 of 419 assertions `pass`: the 382 safety
+assertions, the 25 lemmas, the liveness layer's 9 lemmas, and the 3 liveness
+targets, each `pass` with engine `rank`.
+
+## Exercise 2: 25 lemmas
 
 The checker keeps ghost state that makes the FIFO's hidden structure explicit:
 
@@ -27,38 +39,24 @@ The checker keeps ghost state that makes the FIFO's hidden structure explicit:
 - **The scoreboard:** its tracked beat agrees with the FIFO's contents
   (`ast_LEM_SCOREBOARD_*`).
 
-```sh
-cd solution/safety
-bitlevel-compile project.bl
-bitlevel-analyze .bitlevel_cache --orchestrator orchestrator.json --prove \
-  --kind-depth 2 --workers 8 --timeout 20m --results-dir out
-```
+Once these hold, the liveness engines prove both liveness targets on their
+own: `no_deadlock_pop_a` by k-liveness, `push_credit_deadlock_a` by L2S IC3.
+To run the lemmas alone, delete the `+define+FIFO_LIVENESS` and
+`fifo_liveness_layer.sv` lines from `files.fl`, and everything from
+`# Exercise 3` on in `directives.txt`.
 
-Expected: `--prove: COMPLETE`, 407 of 407 assertions `pass` (the 382 of the
-exercise and the 25 lemmas).
+## Exercise 3: three ranks
 
-## Liveness: three ranks
-
-Each `rank` line in `liveness/directives.txt` turns a liveness target into
-safety obligations: the rank never climbs, and each fairness event makes it
-drop. When the obligations hold, the target reads `pass` with engine `rank`;
-no liveness engine is needed.
+Each `rank` line in `directives.txt` turns a liveness target into safety
+obligations: the rank never climbs, and each fairness event makes it drop.
+When the obligations hold, the target reads `pass` with engine `rank`, and
+the proof is safety properties that replay in any tool.
 
 | Target | Rank | Why it works |
 |---|---|---|
 | `no_deadlock_pop_a` | `liv_rank`, a phase ladder: 3 the FIFO is empty, 2 it waits for `pop_ready`, 1 it waits for a grant, 0 popped | Each fairness assumption collapses the rank. The `-helpful` guards say which fairness record helps when: a grant only helps while its FIFO has a request |
 | `ast_TRACKED_DRAIN_LIVE` (the layer's own: a tracked entry eventually drains) | The pair (entries ahead of it, `liv_rank`) | Each pop ahead of the tracked entry lowers the first; the ladder handles the last step |
 | `push_credit_deadlock_a` | The checker's credit count | It holds by the monitor's own arithmetic: the goal is met on the trigger cycle or the next, so every obligation holds whatever the rank |
-
-```sh
-cd solution/liveness
-bitlevel-compile project.bl
-bitlevel-analyze .bitlevel_cache --orchestrator orchestrator.json --prove \
-  --workers 8 --timeout 20m --results-dir out
-```
-
-Expected: `--prove: COMPLETE`, 419 of 419 (the 407 above, the liveness layer's
-9 lemmas, and the 3 liveness targets, each `pass` with engine `rank`).
 
 ## Measured
 
@@ -67,9 +65,8 @@ about 1 s:
 
 | Run | Result | Wall time |
 |---|---|---|
-| `exercise/safety`, no lemmas, `--prove --timeout 300` | INCOMPLETE: 73 of 382 `bounded_pass` | 5 min (its budget) |
-| `exercise/liveness`, no lemmas, `--prove --timeout 300` | INCOMPLETE: 73 safety unresolved; `no_deadlock_pop_a` open, `push_credit_deadlock_a` conditional | 5 min (its budget) |
-| `solution/safety` | COMPLETE, 407 of 407 | 41 s |
-| `solution/liveness` | COMPLETE, 419 of 419; all three liveness targets `pass` via `rank` (35 rank obligations: 34 pass, 1 not needed) | 18 s |
+| `exercise/`, no lemmas, `--prove --timeout 300` | INCOMPLETE: 73 of 382 safety assertions `bounded_pass`; `no_deadlock_pop_a` open, `push_credit_deadlock_a` conditional | 5 min (its budget) |
+| `solution/`, the 25 lemmas alone | COMPLETE, 407 of 407; both liveness targets `pass` (k-liveness, L2S IC3) | 26 s |
+| `solution/` | COMPLETE, 419 of 419; all three liveness targets `pass` via `rank` (all 35 rank obligations pass) | 16 s |
 
 Your times depend on your machine and its load; the results should not.

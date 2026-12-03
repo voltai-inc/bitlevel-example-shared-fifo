@@ -1,5 +1,0 @@
-{
-  "engine_types": ["array_bmc", "array_kind"],
-  "use_proved": true,
-  "create_debug_vcd_for": ["kind_cti"]
-}

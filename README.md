@@ -45,37 +45,34 @@ of ours.
 |---|---|
 | `bedrock-rtl/` | The design and upstream's FPV monitors, copied unchanged (`MANIFEST.md` lists each file and its upstream path) |
 | `harness/` | Ours: the top that sets the parameters (`fifo_top.sv`), the environment and reset checks (`fifo_env.sv`), and a model of the scoreboard upstream's monitors use (`jasper_scoreboard_3.sv`) |
-| `exercise/safety/` | Exercises 1 and 2: `project.bl`, `files.fl`, `directives.txt` |
-| `exercise/liveness/` | Exercise 3 |
-| `solution/` | Our lemmas and ranking arguments, and the configurations that prove exercises 2 and 3 |
+| `exercise/` | The bench for all three exercises: `project.bl`, `files.fl`, `directives.txt`. Safety and liveness are asserted together |
+| `solution/` | The same bench with our lemmas and ranking arguments, which proves every assertion |
 
 ## Exercises
 
-Start your agent, with the bitlevel skills, in the exercise's directory and
-give it the prompt. The skills supply the method; the prompt says only what
+Start your agent, with the bitlevel skills, in `exercise/` and give it each
+prompt in turn. The skills supply the method; the prompt says only what
 you want. Keep your agent out of `solution/` until you're done.
 
 ### Exercise 1: run it
 
-In `exercise/safety/`:
-
 > Run bitlevel on this project and tell me what it found.
 
-### Exercise 2: prove safety
-
-In `exercise/safety/`:
+### Exercise 2: prove it
 
 > Prove every assertion in this project unbounded.
 
-Done when a run reads `--prove: COMPLETE`.
+Done when a run reads `--prove: COMPLETE` and both liveness targets `pass`.
+`--prove` speaks for the safety assertions; the liveness targets have a
+line of their own.
 
-### Exercise 3: prove liveness
+### Exercise 3: liveness by ranking
 
-In `exercise/liveness/`:
+> Prove no_deadlock_pop_a and push_credit_deadlock_a with ranking arguments.
 
-> Prove no_deadlock_pop_a and push_credit_deadlock_a, reusing the lemmas from ../safety.
-
-Done when a run reads `--prove: COMPLETE` and both targets `pass`.
+Done when both targets `pass` with engine `rank`. A ranking argument turns a
+liveness target into safety obligations, so the proof replays in any tool
+that proves safety.
 
 ## Our solution
 

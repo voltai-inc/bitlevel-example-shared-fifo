@@ -9,11 +9,10 @@
 `define BR_FIFO_SHARED_DYNAMIC_PUSH_CREDIT_MONITOR br_fifo_shared_dynamic_ctrl_push_credit_inst.monitor
 `endif
 
-// The liveness layer of the shared FIFO example, kept out of the safety
-// solution: fifo_checker.sv instantiates it under FIFO_LIVENESS and connects
-// it by name (.*), so every input below is a signal of that checker's
-// scaffold.  solution/liveness/ defines the macro and lists this file after
-// the checker; solution/safety/ does neither.
+// The liveness layer of the shared FIFO example (exercise 3's solution):
+// fifo_checker.sv instantiates it under FIFO_LIVENESS and connects it by
+// name (.*), so every input below is a signal of that checker's scaffold.
+// files.fl defines the macro and lists this file after the checker.
 module fifo_liveness_layer #(
     parameter int NumFifos = 3,
     parameter int NumWritePorts = 1,
