@@ -1,0 +1,9 @@
+bitlevel example: a shared dynamic FIFO
+
+The files under bedrock-rtl/ are copied unchanged from xlsynth/bedrock-rtl
+(https://github.com/xlsynth/bedrock-rtl), commit
+4beb67f55b293292335a8d28213303c51aa5b780, licensed under the Apache License,
+Version 2.0. bedrock-rtl/MANIFEST.md lists each file and its upstream path.
+
+The files under harness/, exercise/ and solution/ were written by Voltai, Inc.
+for this example, and are also licensed under the Apache License, Version 2.0.

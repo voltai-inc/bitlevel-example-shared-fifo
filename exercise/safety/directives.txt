@@ -1,0 +1,49 @@
+clock clk
+reset rst -active 1 -cycles 4
+
+# Select the design's safety assertions: the DUT and monitor checks from
+# upstream, the six reset-output checks (in the bound fifo_env module, adapted
+# from upstream's Jasper Tcl), and the scoreboard's data-order and occupancy
+# checks.
+exclude -asserts *
+assert *.br_fifo_shared_dynamic_ctrl_push_credit_inst.*
+
+# The broad DUT selection also name-matches source assumptions. Rebuild each
+# monitor's assertion role from its actual target declarations; all source
+# assumptions retain their original assumption role.
+exclude -asserts *.monitor.fv_arb.*
+assert *.monitor.fv_arb.*arb_req_hold_until_grant_a
+
+exclude -asserts *.monitor.fv_credit.*
+assert *.monitor.fv_credit.fv_credit_sanity_a
+assert *.monitor.fv_credit.push_credit_deadlock_a
+
+exclude -asserts *.monitor.fv_data_ram.*
+assert *.monitor.fv_data_ram.*no_write_conflict_a
+assert *.monitor.fv_data_ram.*wr_conflict_a
+
+exclude -asserts *.monitor.fv_ptr_ram.*
+assert *.monitor.fv_ptr_ram.*no_write_conflict_a
+assert *.monitor.fv_ptr_ram.*wr_conflict_a
+
+exclude -asserts *.monitor.fv_checker.*
+assert *.monitor.fv_checker.scoreboard.data_order_a
+assert *.monitor.fv_checker.scoreboard.occupancy_range_a
+assert *.monitor.fv_checker.no_deadlock_pop_a
+
+exclude -asserts *.monitor.gen_no_staging_buffer.*
+exclude -asserts *.monitor.*pop_ready_hold_a
+exclude -asserts *.monitor.magic_bit_index_range_a
+
+# Reset-output target assertions (bound fifo_env module).
+assert *.fifo_env_inst.ast_MAIN_*
+
+# Liveness targets and their fairness assumptions: see ../liveness/.
+exclude *.pop_ready_liveness_a
+exclude *.credit_withhold_liveness_a
+exclude *.push_credit_stall_liveness_a
+exclude *.push_credit_deadlock_a
+exclude *.arb_grant_eventually_a
+exclude *.no_deadlock_pop_a
+
+exclude -covers *

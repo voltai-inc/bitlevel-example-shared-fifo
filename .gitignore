@@ -1,0 +1,7 @@
+.bitlevel_cache/
+.bitlevel.lock
+.bitlevel.debugger
+.*_event_journal
+out/
+*.log
+run.load
