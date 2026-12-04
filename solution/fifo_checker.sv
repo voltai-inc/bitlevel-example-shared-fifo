@@ -509,8 +509,8 @@ module fifo_convergence_checker #(
   // StagingBufferDepth and IN_CHUNKS = NumWritePorts, leaving representable
   // headroom above MAX_PENDING. Read them at that full width: a narrower read
   // silently drops the counters' high bits, so induction is free to park a
-  // remaining/occupancy in that headroom (an unreachable state the range,
-  // frame, and liveness lemmas below would then misread).
+  // remaining/occupancy in that headroom (an unreachable state the range
+  // and frame lemmas below would then misread).
   localparam int ScoreboardMaxPending = Depth + StagingBufferDepth;
   localparam int ScoreboardCountWidth =
       $clog2(ScoreboardMaxPending + NumWritePorts + 1);
@@ -696,21 +696,6 @@ module fifo_convergence_checker #(
       @(posedge clk) disable iff (either_rst)
       (!$past(either_rst) && (|unstaged_free)) |=> (alloc_sendable != '0)
   );
-
-`ifdef FIFO_LIVENESS
-  // The liveness layer (fifo_liveness_layer.sv): ranking
-  // lemmas, a tracked-drain target and -helpful guards, reading this scaffold
-  // by name.  Without the macro the checker holds exercise 2's lemmas alone.
-  fifo_liveness_layer #(
-      .NumFifos(NumFifos),
-      .NumWritePorts(NumWritePorts),
-      .NumReadPorts(NumReadPorts),
-      .CountWidth(CountWidth),
-      .AddrWidth(AddrWidth),
-      .FifoIdWidth(FifoIdWidth),
-      .ScoreboardCountWidth(ScoreboardCountWidth)
-  ) liveness (.*);
-`endif
 
 endmodule : fifo_convergence_checker
 

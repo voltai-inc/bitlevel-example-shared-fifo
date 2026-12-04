@@ -45,8 +45,8 @@ of ours.
 |---|---|
 | `bedrock-rtl/` | The design and upstream's FPV monitors, copied unchanged (`MANIFEST.md` lists each file and its upstream path) |
 | `harness/` | Ours: the top that sets the parameters (`fifo_top.sv`), the environment and reset checks (`fifo_env.sv`), and a model of the scoreboard upstream's monitors use (`jasper_scoreboard_3.sv`) |
-| `exercise/` | The bench for all three exercises: `project.bl`, `files.fl`, `directives.txt`. Safety and liveness are asserted together |
-| `solution/` | The same bench with our lemmas and ranking arguments, which proves every assertion |
+| `exercise/` | The bench: `project.bl`, `files.fl`, `directives.txt`. Safety and liveness are asserted together |
+| `solution/` | The same bench with our lemmas, which proves every assertion |
 
 ## Exercises
 
@@ -65,14 +65,6 @@ you want. Keep your agent out of `solution/` until you're done.
 Done when a run reads `--prove: COMPLETE` and both liveness targets `pass`.
 `--prove` speaks for the safety assertions; the liveness targets have a
 line of their own.
-
-### Exercise 3: liveness by ranking
-
-> Prove no_deadlock_pop_a and push_credit_deadlock_a with ranking arguments.
-
-Done when both targets `pass` with engine `rank`. A ranking argument turns a
-liveness target into safety obligations, so the proof replays in any tool
-that proves safety.
 
 ## Our solution
 

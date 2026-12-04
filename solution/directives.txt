@@ -38,37 +38,11 @@ exclude -asserts *.monitor.magic_bit_index_range_a
 # Reset-output target assertions (bound fifo_env module).
 assert *.fifo_env_inst.ast_MAIN_*
 
-# The three liveness targets are asserted (the DUT selection above names
-# no_deadlock_pop_a and push_credit_deadlock_a; ast_TRACKED_DRAIN_LIVE is the
-# checker's, below) and the eleven fairness assumptions keep their role.
+# The liveness targets no_deadlock_pop_a and push_credit_deadlock_a are
+# asserted (the DUT selection above names them), and the fairness
+# assumptions they rest on keep their role.
 
 exclude -covers *
 
-# Exercise 2: the 25 safety lemmas (fifo_checker.sv).
+# The solution's 25 strengthening lemmas (fifo_checker.sv).
 assert *.fifo_checker.ast_LEM_*
-
-# Exercise 3: the liveness layer (fifo_liveness_layer.sv, instantiated in the
-# checker as `liveness` under FIFO_LIVENESS): its lemmas, its own drain
-# target, and below, a rank line per liveness target.
-assert *.fifo_checker.liveness.ast_LEM_*
-assert *.fifo_checker.liveness.ast_TRACKED_DRAIN_LIVE
-
-# The rank arguments, which replace the l2s proofs of all three liveness
-# targets.  ast_TRACKED_DRAIN_LIVE (v2): the tuple rank (items ahead, phase)
-# with a guard per fairness record saying where it helps.
-rank *.ast_TRACKED_DRAIN_LIVE fifo_checker.scoreboard_remaining fifo_checker.liveness.liv_rank -armed fifo_checker.scoreboard_tracking -helpful *.gen_ast[*].pop_ready_liveness_a fifo_checker.liveness.h_rdy[*] -helpful *.gen_arb[*].gen_arb_request[*].arb_grant_eventually_a fifo_checker.liveness.h_gnt[*][*]
-
-# no_deadlock_pop_a (v2): the checker's phase ladder liv_rank, written for
-# this target, with the same guards (both track scoreboard_fifo_id, the
-# monitor's fv_fifo_id).  Without them the grant records credit while their
-# FIFO is idle and every descent row fails (v1.1 cannot close it).
-rank *.no_deadlock_pop_a fifo_checker.liveness.liv_rank -helpful *.gen_ast[*].pop_ready_liveness_a fifo_checker.liveness.h_rdy[*] -helpful *.gen_arb[*].gen_arb_request[*].arb_grant_eventually_a fifo_checker.liveness.h_gnt[*][*]
-
-# push_credit_deadlock_a (v1.1): the target holds by the monitor's own
-# arithmetic, for any DUT and with no assumption.  Its goal is
-# fv_credit_cnt != 0; when the trigger fires (credits != pushes) with the
-# count at 0, the next count is credits - pushes mod 8, nonzero because
-# |credits - pushes| <= 3.  The goal holds on the trigger letter or the next,
-# the armed predicate is never true, and every row holds whatever the rank;
-# this one is the checker's credit count.
-rank *.push_credit_deadlock_a fifo_checker.monitor_credit_count
