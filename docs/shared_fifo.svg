@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="610" viewBox="0 0 1240 610" font-family="Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="500" viewBox="0 0 1240 500" font-family="Helvetica, Arial, sans-serif">
   <title>Shared dynamic FIFO block diagram</title>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -8,115 +8,90 @@
       <path d="M0,0 L10,5 L0,10 z" fill="#1d4ed8"/>
     </marker>
     <style>
-      .sig   { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; fill: #0f172a; }
+      .sig   { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; fill: #0f172a; }
       .small { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; fill: #475569; }
       .blk   { font-size: 14px; font-weight: bold; fill: #0f172a; }
-      .desc  { font-size: 11.5px; fill: #475569; }
-      .note  { font-size: 12.5px; fill: #475569; }
+      .note  { font-size: 13px; fill: #475569; }
       .letter{ font-size: 20px; font-weight: bold; fill: #0f172a; }
       .wire  { stroke: #334155; stroke-width: 2; fill: none; }
     </style>
   </defs>
 
-  <rect width="1240" height="610" fill="#ffffff"/>
+  <rect width="1240" height="500" fill="#ffffff"/>
 
   <!-- Sender and readers -->
-  <rect x="20" y="150" width="120" height="190" rx="12" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
-  <text x="80" y="241" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a">Sender</text>
-  <text x="80" y="262" text-anchor="middle" class="desc">2 write ports</text>
-
-  <rect x="1090" y="150" width="130" height="190" rx="12" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
-  <text x="1155" y="241" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a">Readers</text>
-  <text x="1155" y="262" text-anchor="middle" class="desc">one per FIFO</text>
+  <rect x="20" y="130" width="120" height="170" rx="12" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+  <text x="80" y="221" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a">Sender</text>
+  <rect x="1090" y="130" width="130" height="170" rx="12" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+  <text x="1155" y="221" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a">Readers</text>
 
   <!-- The design -->
-  <rect x="300" y="30" width="640" height="440" rx="14" fill="#f8fafc" stroke="#334155" stroke-width="2.5"/>
+  <rect x="300" y="30" width="640" height="360" rx="14" fill="#f8fafc" stroke="#334155" stroke-width="2.5"/>
   <text x="322" y="62" font-size="20" font-weight="bold" fill="#0f172a">fifo_top</text>
-  <text x="414" y="62" class="small">3 FIFOs share 5 entries; 2 linked lists per FIFO</text>
-  <text x="322" y="84" class="small">br_fifo_shared_dynamic_ctrl_push_credit_ext_arbiter, with its data and pointer RAMs</text>
+  <text x="918" y="62" text-anchor="end" class="small">3 FIFOs, 5 shared entries</text>
 
   <!-- Controller blocks -->
-  <rect x="320" y="100" width="140" height="74" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
-  <text x="390" y="122" text-anchor="middle" class="blk">push control</text>
-  <text x="390" y="142" text-anchor="middle" class="desc">appends each push to</text>
-  <text x="390" y="157" text-anchor="middle" class="desc">its FIFO; returns credits</text>
-
-  <rect x="473" y="100" width="140" height="74" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
-  <text x="543" y="122" text-anchor="middle" class="blk">freelist</text>
-  <text x="543" y="142" text-anchor="middle" class="desc">hands out free entries;</text>
-  <text x="543" y="157" text-anchor="middle" class="desc">takes back popped ones</text>
-
-  <rect x="626" y="100" width="140" height="74" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
-  <text x="696" y="122" text-anchor="middle" class="blk">linked lists</text>
-  <text x="696" y="142" text-anchor="middle" class="desc">a head and tail per list;</text>
-  <text x="696" y="157" text-anchor="middle" class="desc">a FIFO alternates its 2</text>
-
-  <rect x="779" y="100" width="140" height="74" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
-  <text x="849" y="122" text-anchor="middle" class="blk">pop control</text>
-  <text x="849" y="142" text-anchor="middle" class="desc">reads each FIFO's oldest</text>
-  <text x="849" y="157" text-anchor="middle" class="desc">entry on a granted port</text>
+  <rect x="320" y="84" width="140" height="40" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="390" y="109" text-anchor="middle" class="blk">push control</text>
+  <rect x="473" y="84" width="140" height="40" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="543" y="109" text-anchor="middle" class="blk">freelist</text>
+  <rect x="626" y="84" width="140" height="40" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="696" y="109" text-anchor="middle" class="blk">linked lists</text>
+  <rect x="779" y="84" width="140" height="40" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="849" y="109" text-anchor="middle" class="blk">pop control</text>
 
   <!-- Shared pool -->
-  <text x="322" y="214" class="small">shared pool: data RAM + pointer RAM (next entry), 5 entries</text>
+  <path d="M625,214 C625,160 445,160 445,210" stroke="#1d4ed8" stroke-width="2" fill="none" marker-end="url(#arrow-b)"/>
+  <text x="535" y="160" text-anchor="middle" class="small" style="fill:#1d4ed8">next</text>
 
-  <!-- next pointer: entry 2 (A) -> entry 0 (C), list 0 of FIFO 0 -->
-  <path d="M625,296 C625,238 445,238 445,292" stroke="#1d4ed8" stroke-width="2" fill="none" marker-end="url(#arrow-b)"/>
-  <text x="535" y="248" text-anchor="middle" class="small" style="fill:#1d4ed8">next</text>
+  <rect x="400" y="216" width="90" height="56" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="445" y="251" text-anchor="middle" class="letter">C</text>
+  <rect x="490" y="216" width="90" height="56" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="580" y="216" width="90" height="56" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="625" y="251" text-anchor="middle" class="letter">A</text>
+  <rect x="670" y="216" width="90" height="56" fill="#bbf7d0" stroke="#059669" stroke-width="1.5"/>
+  <text x="715" y="251" text-anchor="middle" class="letter">X</text>
+  <rect x="760" y="216" width="90" height="56" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="805" y="251" text-anchor="middle" class="letter">B</text>
 
-  <rect x="400" y="298" width="90" height="60" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="445" y="327" text-anchor="middle" class="letter">C</text>
-  <text x="445" y="348" text-anchor="middle" class="desc">FIFO 0 · list 0</text>
+  <text x="445" y="290" text-anchor="middle" class="small">0</text>
+  <text x="535" y="290" text-anchor="middle" class="small">1</text>
+  <text x="625" y="290" text-anchor="middle" class="small">2</text>
+  <text x="715" y="290" text-anchor="middle" class="small">3</text>
+  <text x="805" y="290" text-anchor="middle" class="small">4</text>
 
-  <rect x="490" y="298" width="90" height="60" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
-  <text x="535" y="333" text-anchor="middle" class="desc">free</text>
-
-  <rect x="580" y="298" width="90" height="60" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="625" y="327" text-anchor="middle" class="letter">A</text>
-  <text x="625" y="348" text-anchor="middle" class="desc">FIFO 0 · list 0</text>
-
-  <rect x="670" y="298" width="90" height="60" fill="#bbf7d0" stroke="#059669" stroke-width="1.5"/>
-  <text x="715" y="327" text-anchor="middle" class="letter">X</text>
-  <text x="715" y="348" text-anchor="middle" class="desc">FIFO 1 · list 0</text>
-
-  <rect x="760" y="298" width="90" height="60" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="805" y="327" text-anchor="middle" class="letter">B</text>
-  <text x="805" y="348" text-anchor="middle" class="desc">FIFO 0 · list 1</text>
-
-  <text x="445" y="376" text-anchor="middle" class="small">0</text>
-  <text x="535" y="376" text-anchor="middle" class="small">1</text>
-  <text x="625" y="376" text-anchor="middle" class="small">2</text>
-  <text x="715" y="376" text-anchor="middle" class="small">3</text>
-  <text x="805" y="376" text-anchor="middle" class="small">4</text>
-
-  <text x="322" y="410" class="note">FIFO 0 holds A, B, C, pushed in that order. Its lists take turns: A and C on list 0, B on list 1,</text>
-  <text x="322" y="428" class="note">so pops taking turns return A, B, C. FIFO 1 holds X; FIFO 2 is empty; entry 1 is free.</text>
-  <text x="322" y="452" class="note">The entries a FIFO owns can sit anywhere in the pool.</text>
+  <!-- Legend -->
+  <rect x="400" y="318" width="14" height="14" fill="#bfdbfe" stroke="#2563eb"/>
+  <text x="420" y="330" class="note">FIFO 0: A, B, C</text>
+  <rect x="540" y="318" width="14" height="14" fill="#bbf7d0" stroke="#059669"/>
+  <text x="560" y="330" class="note">FIFO 1: X</text>
+  <rect x="650" y="318" width="14" height="14" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="670" y="330" class="note">free</text>
+  <text x="400" y="360" class="note">Each FIFO alternates between two linked lists: here A → C and B.</text>
 
   <!-- Sender side -->
-  <line x1="140" y1="190" x2="298" y2="190" class="wire" marker-end="url(#arrow)"/>
-  <text x="220" y="182" text-anchor="middle" class="sig">push_valid[1:0]</text>
-  <line x1="140" y1="228" x2="298" y2="228" class="wire" marker-end="url(#arrow)"/>
-  <text x="220" y="220" text-anchor="middle" class="sig">push_data[1:0]</text>
-  <line x1="140" y1="266" x2="298" y2="266" class="wire" marker-end="url(#arrow)"/>
-  <text x="220" y="258" text-anchor="middle" class="sig">push_fifo_id[1:0]</text>
-  <line x1="298" y1="304" x2="142" y2="304" class="wire" marker-end="url(#arrow)"/>
-  <text x="220" y="296" text-anchor="middle" class="sig">push_credit</text>
-  <text x="220" y="328" text-anchor="middle" class="desc">a push spends a credit</text>
+  <line x1="140" y1="170" x2="298" y2="170" class="wire" marker-end="url(#arrow)"/>
+  <text x="220" y="162" text-anchor="middle" class="sig">push_valid</text>
+  <line x1="140" y1="205" x2="298" y2="205" class="wire" marker-end="url(#arrow)"/>
+  <text x="220" y="197" text-anchor="middle" class="sig">push_data</text>
+  <line x1="140" y1="240" x2="298" y2="240" class="wire" marker-end="url(#arrow)"/>
+  <text x="220" y="232" text-anchor="middle" class="sig">push_fifo_id</text>
+  <line x1="298" y1="275" x2="142" y2="275" class="wire" marker-end="url(#arrow)"/>
+  <text x="220" y="267" text-anchor="middle" class="sig">push_credit</text>
 
   <!-- Reader side -->
-  <line x1="940" y1="190" x2="1088" y2="190" class="wire" marker-end="url(#arrow)"/>
-  <text x="1015" y="182" text-anchor="middle" class="sig">pop_valid[2:0]</text>
-  <line x1="940" y1="228" x2="1088" y2="228" class="wire" marker-end="url(#arrow)"/>
-  <text x="1015" y="220" text-anchor="middle" class="sig">pop_data[2:0]</text>
-  <line x1="1088" y1="266" x2="942" y2="266" class="wire" marker-end="url(#arrow)"/>
-  <text x="1015" y="258" text-anchor="middle" class="sig">pop_ready[2:0]</text>
+  <line x1="940" y1="170" x2="1088" y2="170" class="wire" marker-end="url(#arrow)"/>
+  <text x="1015" y="162" text-anchor="middle" class="sig">pop_valid</text>
+  <line x1="940" y1="205" x2="1088" y2="205" class="wire" marker-end="url(#arrow)"/>
+  <text x="1015" y="197" text-anchor="middle" class="sig">pop_data</text>
+  <line x1="1088" y1="240" x2="942" y2="240" class="wire" marker-end="url(#arrow)"/>
+  <text x="1015" y="232" text-anchor="middle" class="sig">pop_ready</text>
 
   <!-- External arbiters -->
-  <rect x="640" y="514" width="280" height="70" rx="12" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
-  <text x="780" y="545" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">External arbiters</text>
-  <text x="780" y="566" text-anchor="middle" class="desc">one per read port: which FIFO reads next</text>
-  <line x1="720" y1="470" x2="720" y2="512" class="wire" marker-end="url(#arrow)"/>
-  <text x="712" y="496" text-anchor="end" class="sig">arb_request</text>
-  <line x1="840" y1="512" x2="840" y2="472" class="wire" marker-end="url(#arrow)"/>
-  <text x="848" y="496" class="sig">arb_grant</text>
+  <rect x="660" y="428" width="240" height="52" rx="12" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+  <text x="780" y="460" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">Arbiters</text>
+  <line x1="720" y1="390" x2="720" y2="426" class="wire" marker-end="url(#arrow)"/>
+  <text x="712" y="414" text-anchor="end" class="sig">arb_request</text>
+  <line x1="840" y1="426" x2="840" y2="392" class="wire" marker-end="url(#arrow)"/>
+  <text x="848" y="414" class="sig">arb_grant</text>
 </svg>
