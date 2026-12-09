@@ -89,7 +89,7 @@ you want. Keep your agent out of `solution/` until you're done.
 
 ### Exercise 1: run it
 
-> Run Bitlevel on this project and tell me what it found.
+> Run Bitlevel on this project for 3 minutes and tell me what it found.
 
 ### Exercise 2: prove it
 
