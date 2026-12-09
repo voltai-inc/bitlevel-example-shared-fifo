@@ -8,9 +8,9 @@
 //   * asm_* : the environment contracts the DUT targets rely on (legal push
 //     FIFO IDs, initial-credit legality/stability during reset, no push during
 //     reset, and one-hot arbiter grants during reset). These adapt the
-//     repository's Jasper Tcl constraints into concurrent SVA.
+//     repository's formal-setup constraints into concurrent SVA.
 //   * ast_MAIN_RST_* : the six reset-output target assertions that adapt the
-//     repository's Jasper Tcl reset checks. They are part of the target set.
+//     repository's formal-setup reset checks. They are part of the target set.
 //
 // It is bound non-invasively to fifo_top and reads only top-level
 // signals, so no DUT/harness edit is required.
@@ -45,8 +45,8 @@ module fifo_env #(
     );
   end
 
-  // Environment assumptions expressed as Tcl constraints in the repository
-  // Jasper setup.
+  // Environment assumptions expressed as constraints in the repository's
+  // formal setup.
   asm_REPO_INITIAL_CREDIT_DURING_RESET: assume property (
       @(posedge clk) either_rst |=>
           (credit_initial_push <= CountWidth'(Depth)) &&
@@ -61,7 +61,7 @@ module fifo_env #(
     );
   end
 
-  // Reset-output target assertions adapted from the repository Jasper Tcl setup.
+  // Reset-output target assertions adapted from the repository's formal setup.
   ast_MAIN_RST_PUSH_CREDIT: assert property (
       @(posedge clk) either_rst |=> push_credit == '0
   );

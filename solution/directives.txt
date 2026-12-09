@@ -3,7 +3,7 @@ reset rst -active 1 -cycles 4
 
 # Select the design's safety assertions: the DUT and monitor checks from
 # upstream, the six reset-output checks (in the bound fifo_env module, adapted
-# from upstream's Jasper Tcl), and the scoreboard's data-order and occupancy
+# from upstream's formal setup), and the scoreboard's data-order and occupancy
 # checks.
 exclude -asserts *
 assert *.br_fifo_shared_dynamic_ctrl_push_credit_inst.*
@@ -27,8 +27,8 @@ assert *.monitor.fv_ptr_ram.*no_write_conflict_a
 assert *.monitor.fv_ptr_ram.*wr_conflict_a
 
 exclude -asserts *.monitor.fv_checker.*
-assert *.monitor.fv_checker.scoreboard.data_order_a
-assert *.monitor.fv_checker.scoreboard.occupancy_range_a
+assert *.monitor.fv_checker.scoreboard.u_scoreboard.gen_in_order.data_order_a
+assert *.monitor.fv_checker.scoreboard.u_scoreboard.gen_in_order.occupancy_range_a
 assert *.monitor.fv_checker.no_deadlock_pop_a
 
 exclude -asserts *.monitor.gen_no_staging_buffer.*

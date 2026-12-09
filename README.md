@@ -21,17 +21,21 @@ Here it is configured with:
 | Push interface | credit-based |
 | Read arbitration | an external arbiter |
 
-The properties are upstream's own FPV checks (its monitors include an
-end-to-end scoreboard, modeled in `harness/`), plus six reset-output checks
-of ours.
+The properties are upstream's own FPV checks, an end-to-end scoreboard on
+the data (Bitlevel's, in `harness/`), and six reset-output checks of ours.
 
-- **Safety** (382 assertions): the DUT's and its monitors' checks, the
-  scoreboard's data order and occupancy bound, and six reset-output checks.
-  Without lemmas, a 5-minute `--prove` run leaves 73 of them `bounded_pass`:
-  they need strengthening lemmas.
-- **Liveness** (2 assertions, on upstream's fairness assumptions):
-  `no_deadlock_pop_a`, every push is eventually popped, and
-  `push_credit_deadlock_a`, credits eventually come back.
+- **Safety** (382 assertions, listed in
+  [`properties/safety.md`](properties/safety.md)): 363 checks built into
+  bedrock-rtl's blocks, 11 from upstream's FPV monitors, the scoreboard's
+  data order and occupancy bound, and six reset-output checks. Without
+  lemmas, a 5-minute `--prove` run leaves 73 of them `bounded_pass`: they
+  need strengthening lemmas.
+- **Liveness** (2 assertions, listed with the fairness assumptions they rest
+  on in [`properties/liveness.md`](properties/liveness.md)):
+  `no_deadlock_pop_a`, a push to a FIFO is eventually followed by a pop
+  from it, and `push_credit_deadlock_a`, credits eventually come back.
+
+Each entry links to the line that declares it.
 
 ## What you need
 
@@ -44,9 +48,10 @@ of ours.
 | Directory | What it holds |
 |---|---|
 | `bedrock-rtl/` | The design and upstream's FPV monitors, copied unchanged (`MANIFEST.md` lists each file and its upstream path) |
-| `harness/` | Ours: the top that sets the parameters (`fifo_top.sv`), the environment and reset checks (`fifo_env.sv`), and a model of the scoreboard upstream's monitors use (`jasper_scoreboard_3.sv`) |
+| `harness/` | Ours: the top that sets the parameters (`fifo_top.sv`), the environment and reset checks (`fifo_env.sv`), and Bitlevel's scoreboard VIP (`fv_scoreboard.sv`, with `fv_macros.svh`), which checks the FIFO's data order. Upstream's monitor instantiates it through `jasper_scoreboard_3.sv`, a wrapper that supplies the scoreboard module name the monitor uses |
 | `exercise/` | The bench: `project.bl`, `files.fl`, `directives.txt`. Safety and liveness are asserted together |
 | `solution/` | The same bench with our lemmas, which proves every assertion |
+| `properties/` | Every safety and liveness property, with a link to its source |
 
 ## Exercises
 

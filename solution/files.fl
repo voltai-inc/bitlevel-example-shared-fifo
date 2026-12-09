@@ -1,5 +1,6 @@
 # The design (bedrock-rtl, Apache-2.0: see bedrock-rtl/MANIFEST.md) and the harness.
 +incdir+../bedrock-rtl/macros
++incdir+../harness
 +define+BR_ASSERT_ON
 +define+BR_ENABLE_FPV
 +define+BR_ENABLE_IMPL_CHECKS
@@ -63,6 +64,7 @@
 ../bedrock-rtl/rtl/br_fifo_shared_dynamic_ptr_mgr.sv
 ../bedrock-rtl/rtl/br_fifo_shared_dynamic_ctrl_push_credit.sv
 ../bedrock-rtl/rtl/br_fifo_shared_dynamic_flops_push_credit.sv
+../harness/fv_scoreboard.sv
 ../harness/jasper_scoreboard_3.sv
 ../bedrock-rtl/rtl/br_credit_receiver_fpv_monitor.sv
 ../bedrock-rtl/rtl/br_fifo_shared_dynamic_basic_fpv_monitor.sv

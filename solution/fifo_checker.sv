@@ -526,13 +526,13 @@ module fifo_convergence_checker #(
   assign scoreboard_fifo_id =
       `BR_FIFO_SHARED_DYNAMIC_PUSH_CREDIT_ROOT.`BR_FIFO_SHARED_DYNAMIC_PUSH_CREDIT_MONITOR.fv_checker.fv_fifo_id;
   assign scoreboard_occupancy =
-      `BR_FIFO_SHARED_DYNAMIC_PUSH_CREDIT_ROOT.`BR_FIFO_SHARED_DYNAMIC_PUSH_CREDIT_MONITOR.fv_checker.scoreboard.occupancy;
+      `BR_FIFO_SHARED_DYNAMIC_PUSH_CREDIT_ROOT.`BR_FIFO_SHARED_DYNAMIC_PUSH_CREDIT_MONITOR.fv_checker.scoreboard.u_scoreboard.gen_in_order.occupancy;
   assign scoreboard_remaining =
-      `BR_FIFO_SHARED_DYNAMIC_PUSH_CREDIT_ROOT.`BR_FIFO_SHARED_DYNAMIC_PUSH_CREDIT_MONITOR.fv_checker.scoreboard.remaining;
+      `BR_FIFO_SHARED_DYNAMIC_PUSH_CREDIT_ROOT.`BR_FIFO_SHARED_DYNAMIC_PUSH_CREDIT_MONITOR.fv_checker.scoreboard.u_scoreboard.gen_in_order.remaining;
   assign scoreboard_tracking =
-      `BR_FIFO_SHARED_DYNAMIC_PUSH_CREDIT_ROOT.`BR_FIFO_SHARED_DYNAMIC_PUSH_CREDIT_MONITOR.fv_checker.scoreboard.tracking;
+      `BR_FIFO_SHARED_DYNAMIC_PUSH_CREDIT_ROOT.`BR_FIFO_SHARED_DYNAMIC_PUSH_CREDIT_MONITOR.fv_checker.scoreboard.u_scoreboard.gen_in_order.tracking;
   assign scoreboard_tracked_data =
-      `BR_FIFO_SHARED_DYNAMIC_PUSH_CREDIT_ROOT.`BR_FIFO_SHARED_DYNAMIC_PUSH_CREDIT_MONITOR.fv_checker.scoreboard.tracked_data;
+      `BR_FIFO_SHARED_DYNAMIC_PUSH_CREDIT_ROOT.`BR_FIFO_SHARED_DYNAMIC_PUSH_CREDIT_MONITOR.fv_checker.scoreboard.u_scoreboard.gen_in_order.tracked_data;
   wire scoreboard_in_output = scoreboard_tracking &&
       (scoreboard_remaining == 0) &&
       (HasStagingBuffer ? pop_valid[scoreboard_fifo_id] :
