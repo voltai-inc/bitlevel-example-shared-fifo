@@ -28,6 +28,12 @@ library, is three FIFOs sharing one pool of five entries:
   unchanged; and, given readers and arbiters that eventually respond, no
   FIFO or credit stalls forever.
 
+In the diagram's snapshot, FIFO 0 holds A, B and C, pushed in that order, FIFO 1
+holds X, and entry 1 is free. FIFO 0's items alternate between its two
+linked lists: A and C on list 0, where A's `next` pointer leads to C, and B
+on list 1. Pops alternate the same way, from head 0 then head 1, so A, B
+and C leave in order.
+
 `harness/fifo_top.sv` instantiates it, with its data and pointer RAMs, at:
 
 | Parameter | Value |

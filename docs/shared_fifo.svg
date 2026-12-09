@@ -40,9 +40,13 @@
   <rect x="779" y="84" width="140" height="40" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
   <text x="849" y="109" text-anchor="middle" class="blk">pop control</text>
 
-  <!-- Shared pool -->
-  <path d="M625,214 C625,160 445,160 445,210" stroke="#1d4ed8" stroke-width="2" fill="none" marker-end="url(#arrow-b)"/>
-  <text x="535" y="160" text-anchor="middle" class="small" style="fill:#1d4ed8">next</text>
+  <!-- Shared pool: two head pointers of FIFO 0's lists, one next pointer -->
+  <path d="M670,124 L628,212" stroke="#1d4ed8" stroke-width="2" fill="none" marker-end="url(#arrow-b)"/>
+  <text x="664" y="172" text-anchor="end" class="small" style="fill:#1d4ed8">head 0</text>
+  <path d="M730,124 L802,212" stroke="#1d4ed8" stroke-width="2" fill="none" marker-end="url(#arrow-b)"/>
+  <text x="776" y="172" class="small" style="fill:#1d4ed8">head 1</text>
+  <path d="M625,274 C625,326 445,326 445,278" stroke="#1d4ed8" stroke-width="2" fill="none" marker-end="url(#arrow-b)"/>
+  <text x="535" y="334" text-anchor="middle" class="small" style="fill:#1d4ed8">next</text>
 
   <rect x="400" y="216" width="90" height="56" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.5"/>
   <text x="445" y="251" text-anchor="middle" class="letter">C</text>
@@ -54,20 +58,19 @@
   <rect x="760" y="216" width="90" height="56" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.5"/>
   <text x="805" y="251" text-anchor="middle" class="letter">B</text>
 
-  <text x="445" y="290" text-anchor="middle" class="small">0</text>
-  <text x="535" y="290" text-anchor="middle" class="small">1</text>
-  <text x="625" y="290" text-anchor="middle" class="small">2</text>
-  <text x="715" y="290" text-anchor="middle" class="small">3</text>
-  <text x="805" y="290" text-anchor="middle" class="small">4</text>
+  <text x="405" y="230" class="small">0</text>
+  <text x="495" y="230" class="small">1</text>
+  <text x="585" y="230" class="small">2</text>
+  <text x="675" y="230" class="small">3</text>
+  <text x="765" y="230" class="small">4</text>
 
-  <!-- Legend -->
-  <rect x="400" y="318" width="14" height="14" fill="#bfdbfe" stroke="#2563eb"/>
-  <text x="420" y="330" class="note">FIFO 0: A, B, C</text>
-  <rect x="540" y="318" width="14" height="14" fill="#bbf7d0" stroke="#059669"/>
-  <text x="560" y="330" class="note">FIFO 1: X</text>
-  <rect x="650" y="318" width="14" height="14" fill="#f1f5f9" stroke="#94a3b8"/>
-  <text x="670" y="330" class="note">free</text>
-  <text x="400" y="360" class="note">Each FIFO alternates between two linked lists: here A → C and B.</text>
+  <!-- Key -->
+  <rect x="400" y="356" width="14" height="14" fill="#bfdbfe" stroke="#2563eb"/>
+  <text x="420" y="368" class="note">FIFO 0</text>
+  <rect x="490" y="356" width="14" height="14" fill="#bbf7d0" stroke="#059669"/>
+  <text x="510" y="368" class="note">FIFO 1</text>
+  <rect x="580" y="356" width="14" height="14" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="600" y="368" class="note">free</text>
 
   <!-- Sender side -->
   <line x1="140" y1="170" x2="298" y2="170" class="wire" marker-end="url(#arrow)"/>
