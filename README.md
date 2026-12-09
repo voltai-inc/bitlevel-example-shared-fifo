@@ -1,15 +1,34 @@
-# bitlevel example: a shared dynamic FIFO
+# Bitlevel example: a shared dynamic FIFO
 
-A first example for [bitlevel](https://voltai.com/), Voltai's formal
+A first example for [Bitlevel](https://voltai.com/), Voltai's formal
 verification tool for code agents. Prove that an open-source shared FIFO is
 safe and live, then compare your proof with ours.
 
 ## The design
 
-`br_fifo_shared_dynamic_ctrl_push_credit_ext_arbiter`, from the open-source
-[bedrock-rtl](https://github.com/xlsynth/bedrock-rtl) library: several logical
-FIFOs share one pool of entries, each FIFO a set of linked lists through it.
-Here it is configured with:
+![Shared dynamic FIFO block diagram: a sender pushes on two write ports with credits; three FIFOs share a pool of five entries, each FIFO's items linked through a pointer RAM; each FIFO pops to its own reader; external arbiters pick which FIFO uses each read port](docs/shared_fifo.svg)
+
+[`br_fifo_shared_dynamic_ctrl_push_credit_ext_arbiter`](bedrock-rtl/rtl/br_fifo_shared_dynamic_ctrl_push_credit_ext_arbiter.sv),
+from the open-source [bedrock-rtl](https://github.com/xlsynth/bedrock-rtl)
+library, is three FIFOs sharing one pool of five entries:
+
+- **Push.** Each of the two write ports pushes an item into the FIFO named by
+  its `push_fifo_id`. A push spends a credit; the design returns credits on
+  `push_credit` as space frees up.
+- **Store.** Each push takes a free entry from the freelist. The item goes in
+  the data RAM, and the pointer RAM links it behind the last item of its
+  list, so a FIFO's items can sit anywhere in the pool.
+- **Two lists per FIFO.** Each FIFO keeps two linked lists and alternates
+  between them, on push and on pop, so items still leave in order.
+- **Pop.** Each FIFO has its own reader: an item leaves when
+  `pop_valid && pop_ready`, and `pop_data` is the FIFO's oldest item. There
+  are two read ports for three FIFOs, so an external arbiter per port picks
+  which FIFO reads next. A popped entry goes back to the freelist.
+- **The promise.** Items leave each FIFO in the order they arrived,
+  unchanged; and, given readers and arbiters that eventually respond, no
+  FIFO or credit stalls forever.
+
+`harness/fifo_top.sv` instantiates it, with its data and pointer RAMs, at:
 
 | Parameter | Value |
 |---|---|
@@ -20,6 +39,8 @@ Here it is configured with:
 | Data width | 1 bit |
 | Push interface | credit-based |
 | Read arbitration | an external arbiter |
+
+## The properties
 
 The properties are upstream's own FPV checks, an end-to-end scoreboard on
 the data (Bitlevel's, in `harness/`), and six reset-output checks of ours.
@@ -39,7 +60,7 @@ Each entry links to the line that declares it.
 
 ## What you need
 
-- bitlevel 0.7.0 or later (`bitlevel-compile --version`), with its skills in
+- Bitlevel 0.7.0 or later (`bitlevel-compile --version`), with its skills in
   your agent (Claude Code or Codex).
 - A machine with 8 or more cores.
 
@@ -52,6 +73,7 @@ Each entry links to the line that declares it.
 | `exercise/` | The bench: `project.bl`, `files.fl`, `directives.txt`. Safety and liveness are asserted together |
 | `solution/` | The same bench with our lemmas, which proves every assertion |
 | `properties/` | Every safety and liveness property, with a link to its source |
+| `docs/` | The design diagram |
 
 ## Exercises
 
@@ -61,7 +83,7 @@ you want. Keep your agent out of `solution/` until you're done.
 
 ### Exercise 1: run it
 
-> Run bitlevel on this project and tell me what it found.
+> Run Bitlevel on this project and tell me what it found.
 
 ### Exercise 2: prove it
 

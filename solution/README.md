@@ -36,12 +36,12 @@ The checker keeps ghost state that makes the FIFO's hidden structure explicit:
 - **The scoreboard:** its tracked beat agrees with the FIFO's contents
   (`ast_LEM_SCOREBOARD_*`).
 
-With these in place, bitlevel's liveness engines prove both liveness targets
+With these in place, Bitlevel's liveness engines prove both liveness targets
 in the same run; no ranking argument is needed.
 
 ## Measured
 
-On a 10-core Apple-silicon Mac with bitlevel 0.7.0, 8 workers, each compile
+On a 10-core Apple-silicon Mac with Bitlevel 0.7.0, 8 workers, each compile
 about 1 s:
 
 | Run | Result | Wall time |
